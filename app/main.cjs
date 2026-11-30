@@ -194,13 +194,23 @@ function killTree(pid) {
 }
 
 function spawnServer() {
+  // A bundled engine (installer builds ship one next to OpenHarn.exe) takes
+  // priority over a globally installed OpenCode.
+  const bundledEngine = [
+    path.join(path.dirname(process.execPath), "engine", "opencode.exe"),
+    path.join(ROOT, "engine", "opencode.exe"),
+  ].find((candidate) => fs.existsSync(candidate))
+  const engineEnv = bundledEngine ? { OPENCODE_COMMAND: bundledEngine } : {}
   // Render the machine-specific patch overlay (profiles/opencode.local.yml,
   // git-ignored) from the committed template. Runs Electron in plain-node
   // mode, so no separate Node installation is required.
   const rendered = spawnSync(
     process.execPath,
     [path.join(ROOT, "scripts", "render-profile.mjs")],
-    { env: { ...process.env, ELECTRON_RUN_AS_NODE: "1" }, windowsHide: true },
+    {
+      env: { ...process.env, ELECTRON_RUN_AS_NODE: "1", ...engineEnv },
+      windowsHide: true,
+    },
   )
   if (rendered.status !== 0) {
     showError("Failed to render the OpenHarn profile.", [
@@ -214,7 +224,7 @@ function spawnServer() {
     [DSH_ENTRY, "web", "--patch", "./profiles/opencode.local.yml", "--no-open"],
     {
       cwd: ROOT,
-      env: { ...process.env, ELECTRON_RUN_AS_NODE: "1" },
+      env: { ...process.env, ELECTRON_RUN_AS_NODE: "1", ...engineEnv },
       stdio: ["ignore", "pipe", "pipe"],
       windowsHide: true,
     },

@@ -44,6 +44,23 @@ npm start          # 或者: powershell -ExecutionPolicy Bypass -File ./scripts/
 应用会在自己的窗口中打开 `http://127.0.0.1:3080`。首次启动可能需要约 30 秒
 （引擎启动并发现模型）。
 
+## 安装（Windows）
+
+在 [GitHub Releases](https://github.com/StageCodes/openharn/releases) 下载
+`OpenHarn-Setup-<版本>.exe` 并运行即可。安装程序面向当前用户（无需管理员
+权限），内置 OpenCode 引擎，创建开始菜单/桌面快捷方式，并带标准卸载程序。
+
+<details>
+<summary>自行构建安装程序</summary>
+
+```powershell
+npm install
+npm run dist       # 发行目录 -> dist\OpenHarn-win32-x64
+# 需要 Inno Setup 7 (https://jrsoftware.org/isinfo.php)：
+ISCC.exe scripts\installer.iss   # -> dist\installer\OpenHarn-Setup-<版本>.exe
+```
+</details>
+
 ## 便携版 exe（Windows）
 
 构建自包含的发行版 — 一个包含 `OpenHarn.exe` 的文件夹，可在任何 Windows

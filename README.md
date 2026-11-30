@@ -49,6 +49,24 @@ npm start          # or: powershell -ExecutionPolicy Bypass -File ./scripts/dev.
 The app opens at `http://127.0.0.1:3080` inside its own window. The first
 launch may take ~30 seconds (the engine boots and discovers models).
 
+## Install (Windows)
+
+Download `OpenHarn-Setup-<version>.exe` from
+[GitHub Releases](https://github.com/StageCodes/openharn/releases), run it —
+done. The installer is per-user (no admin rights), bundles the OpenCode
+engine, creates Start-menu/desktop shortcuts and a standard uninstaller.
+
+<details>
+<summary>Build the installer yourself</summary>
+
+```powershell
+npm install
+npm run dist       # distribution -> dist\OpenHarn-win32-x64
+# Inno Setup 7 required (https://jrsoftware.org/isinfo.php):
+ISCC.exe scripts\installer.iss   # -> dist\installer\OpenHarn-Setup-<version>.exe
+```
+</details>
+
 ## Portable exe (Windows)
 
 Build a self-contained distribution — a folder with `OpenHarn.exe` that runs

@@ -50,6 +50,24 @@ npm start          # или: powershell -ExecutionPolicy Bypass -File ./scripts/
 Приложение откроется в собственном окне на `http://127.0.0.1:3080`. Первый
 запуск может занять ~30 секунд (движок стартует и находит модели).
 
+## Установка (Windows)
+
+Скачайте `OpenHarn-Setup-<версия>.exe` на странице
+[GitHub Releases](https://github.com/StageCodes/openharn/releases) и запустите
+— всё. Установщик ставится на текущего пользователя (без прав администратора),
+содержит движок OpenCode внутри, создаёт ярлыки и стандартный деинсталлятор.
+
+<details>
+<summary>Собрать установщик самостоятельно</summary>
+
+```powershell
+npm install
+npm run dist       # дистрибутив -> dist\OpenHarn-win32-x64
+# нужен Inno Setup 7 (https://jrsoftware.org/isinfo.php):
+ISCC.exe scripts\installer.iss   # -> dist\installer\OpenHarn-Setup-<версия>.exe
+```
+</details>
+
 ## Портативный exe (Windows)
 
 Сборка самодостаточного дистрибутива — папки с `OpenHarn.exe`, которая
