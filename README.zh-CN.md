@@ -93,6 +93,14 @@ scripts/dev.ps1           开发模式启动（不带 Electron 外壳的服务�
 scripts/dist.ps1          便携版 exe 构建（见上方「便携版 exe」）
 ```
 
+## 与 OpenCode 桌面应用有什么不同？
+
+OpenCode 自带界面（TUI 和桌面应用），而且很好用。OpenHarn 采用另一种思路：
+OpenCode 只作为引擎，通过其 HTTP/SSE API 使用，而周围的整个外壳来自
+DeepSeek Harness — 工作区、UI 插件、会话投影和轨迹。OpenCode 不会被 fork
+或修改 — 桥接层通过补丁覆盖接入。如果你喜欢 OpenCode 原生界面，直接用它
+就好；OpenHarn 适合想在同一引擎外使用 DSH 外壳的人。
+
 ## 说明
 
 - UI 外壳是上游前端的补丁构建；品牌补丁在每次启动时重新应用，因此重新安装

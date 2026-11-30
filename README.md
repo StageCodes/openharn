@@ -100,6 +100,16 @@ scripts/dev.ps1           Dev launcher (server without the Electron shell)
 scripts/dist.ps1          Portable exe build (see "Portable exe" above)
 ```
 
+## How is this different from the OpenCode desktop app?
+
+OpenCode ships its own interface (TUI and desktop app) — and it is good.
+OpenHarn takes a different approach: OpenCode is used strictly as an engine
+over its HTTP/SSE API, and the whole shell around it comes from DeepSeek
+Harness — workspaces, UI plugins, session projections and the trace. Nothing
+in OpenCode is forked or modified; the bridge connects through a patch
+overlay. If you like the native OpenCode UI, use it — OpenHarn is for when
+you want the DSH shell around the same engine.
+
 ## Notes
 
 - The UI shell is a patched build of the upstream web frontend; the branding
