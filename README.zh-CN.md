@@ -2,8 +2,9 @@
 
 [English](README.md) | [Русский](README.ru.md) | 简体中文
 
-一个原生桌面应用，把 [OpenCode](https://opencode.ai) 变成完整的智能体工作台：
-OpenHarn UI 负责工作区、会话、对话轨迹和流式输出，而 OpenCode 引擎负责
+一个原生桌面应用，把 [OpenCode](https://opencode.ai) 变成完整的智能体工作台。
+界面基于 [DeepSeek Harness](https://www.npmjs.com/package/@deepseek-ai/dsh)
+（DSH）：它负责工作区、会话、对话轨迹和流式输出，而 OpenCode 引擎负责
 智能体循环、模型提供商、工具和工具调用。
 
 - **无需配置 API** — 内置的 **OpenCode Free** 模型池开箱即用（55+ 个免费模型）。

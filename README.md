@@ -3,9 +3,10 @@
 English | [Русский](README.ru.md) | [简体中文](README.zh-CN.md)
 
 A native desktop shell that turns [OpenCode](https://opencode.ai) into a full
-agent workbench: the OpenHarn UI provides workspaces, sessions, the
-conversation trace and streaming, while the OpenCode engine owns the agent
-loop, providers, tools, and tool-calls.
+agent workbench. The interface is
+[DeepSeek Harness](https://www.npmjs.com/package/@deepseek-ai/dsh) (DSH): it
+provides workspaces, sessions, the conversation trace and streaming, while the
+OpenCode engine owns the agent loop, providers, tools, and tool-calls.
 
 - **No API setup required** — the built-in **OpenCode Free** model pool works
   out of the box (55+ free models).
