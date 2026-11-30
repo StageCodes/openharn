@@ -1,0 +1,38 @@
+# OpenHarn patch overlay: replace the built-in agent loop with the OpenCode
+# bridge. This is a template — `scripts/render-profile.mjs` renders the actual
+# patch to profiles/opencode.local.yml (git-ignored) at launch:
+#
+#   node scripts/render-profile.mjs
+#   npx @deepseek-ai/dsh web --patch ./profiles/opencode.local.yml
+#
+# Placeholders:
+#   {{BRIDGE}}     absolute path to packages/opencode-bridge/lib/index.js
+#   {{COMMAND}}    absolute path to the opencode executable
+#   {{DIRECTORY}}  workspace directory the engine runs in
+#   {{PASSWORD}}   OpenCode server password (empty = spawn its own server)
+#
+# The bridge spawns `opencode serve` itself on first use (the one-time
+# password is parsed from its startup log), so {{PASSWORD}} normally stays
+# empty; set OPENCODE_PASSWORD to attach to an already running server.
+
+- id: agent-loop
+  name: '@deepseek-ai/dsh-agent-loop'
+  disabled: true
+
+- insert:
+    - id: opencode-agent-loop
+      name: '{{BRIDGE}}'
+      config:
+        baseUrl: http://127.0.0.1:4096
+        password: '{{PASSWORD}}'
+        command: '{{COMMAND}}'
+        directory: '{{DIRECTORY}}'
+        provider: opencode
+        model: big-pickle
+        autoApprove: true
+        streaming: true
+
+- id: agent-default-model
+  config:
+    provider: opencode
+    model: big-pickle

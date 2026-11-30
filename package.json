@@ -1,0 +1,27 @@
+{
+  "name": "openharn",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenCode engine wrapped in the DeepSeek Harness shell: DSH UI + sessions + plugins, OpenCode agent backend.",
+  "type": "module",
+  "main": "app/main.cjs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test packages/opencode-bridge/test",
+    "probe": "node scripts/probe-opencode.mjs",
+    "render-profile": "node scripts/render-profile.mjs",
+    "dev": "powershell -ExecutionPolicy Bypass -File ./scripts/dev.ps1",
+    "start": "electron app/main.cjs",
+    "app": "electron app/main.cjs",
+    "dist": "powershell -ExecutionPolicy Bypass -File ./scripts/dist.ps1"
+  },
+  "devDependencies": {
+    "electron": "44.11.5"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.2.2-rc.5"
+  }
+}

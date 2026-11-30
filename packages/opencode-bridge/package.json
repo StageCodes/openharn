@@ -1,0 +1,19 @@
+{
+  "name": "@openharn/opencode-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenCode-backed AgentFactory for DeepSeek Harness: replaces the agent-loop row.",
+  "type": "module",
+  "license": "MIT",
+  "main": "lib/index.js",
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/dsh-agent": "*",
+    "@deepseek-ai/dsh-llm": "*",
+    "@deepseek-ai/dsh-scope": "*",
+    "@deepseek-ai/dsh-session": "*"
+  }
+}
