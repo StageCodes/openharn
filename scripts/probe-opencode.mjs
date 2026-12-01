@@ -159,8 +159,18 @@ function summarize(event) {
       log(type, JSON.stringify(event.data).slice(0, 1500))
       return
     case "permission.asked":
-      log("permission.asked", JSON.stringify(event.data ?? event).slice(0, 1200))
+    case "permission.v2.asked":
+    case "permission.updated": {
+      const data = event.data ?? event
+      log("permission.asked", JSON.stringify(data).slice(0, 1200))
+      // Auto-approve so tool-using prompts can complete unattended.
+      api("POST", `/api/session/${data.sessionID}/permission/${data.id}/reply`, {
+        decision: "once",
+      })
+        .then(() => log("permission.replied", "once"))
+        .catch((error) => log("permission.reply failed", error.message))
       return
+    }
     case "session.execution.failed":
     case "session.step.failed":
       log(type, JSON.stringify(event.data).slice(0, 1500))

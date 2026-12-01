@@ -1,6 +1,6 @@
 {
   "name": "openharn",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "OpenCode engine wrapped in the DeepSeek Harness shell: DSH UI + sessions + plugins, OpenCode agent backend.",
   "type": "module",

@@ -139,6 +139,10 @@ UI-плагины, проекции сессий и трейс. OpenCode не ф
   любых других установок OpenCode. Провайдеры, добавленные через диалог,
   записываются в `~/.openharn/providers.json`.
 
+## История изменений
+
+Заметные изменения по релизам: [CHANGELOG.md](CHANGELOG.md).
+
 ## Лицензия
 
 [MIT](LICENSE). Шрифт [Onest](https://github.com/antonkochev/onest) —

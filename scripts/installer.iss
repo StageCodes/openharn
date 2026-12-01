@@ -7,7 +7,7 @@
 ; installation: no admin rights, no UAC prompt, standard uninstaller.
 
 #define AppName "OpenHarn"
-#define AppVersion "0.1.0"
+#define AppVersion "0.1.1"
 #define AppPublisher "OpenHarn contributors"
 #define AppExe "OpenHarn.exe"
 

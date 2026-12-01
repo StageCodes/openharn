@@ -220,6 +220,16 @@ export class OpenCodeAgent {
           this.#stepState.reasoning.set(data.ordinal ?? 0, data.text)
         }
         return
+      case "session.tool.input.started":
+        // OpenCode 2.x carries the tool NAME only on this event; the later
+        // `session.tool.called` payload has no name field at all.
+        if (this.#stepState !== null && typeof data.id === "string") {
+          const name = typeof data.name === "string" && data.name.length > 0 ? data.name : "tool"
+          this.#stepState.toolNames.set(data.id, name)
+          const call = this.#stepState.toolCalls.get(data.id)
+          if (call !== undefined && call.name === "tool") call.name = name
+        }
+        return
       case "session.tool.input.ended":
         if (this.#stepState !== null && typeof data.id === "string") {
           this.#stepState.rawArguments.set(data.id, data.text ?? "")
@@ -229,7 +239,10 @@ export class OpenCodeAgent {
         if (this.#stepState !== null && typeof data.id === "string") {
           this.#stepState.toolCalls.set(data.id, {
             id: data.id,
-            name: data.name ?? "tool",
+            name:
+              this.#stepState.toolNames.get(data.id) ??
+              data.name ??
+              "tool",
             arguments:
               this.#stepState.rawArguments.get(data.id) ??
               (data.input === undefined ? "{}" : JSON.stringify(data.input)),
@@ -316,6 +329,11 @@ export class OpenCodeAgent {
         }
         return adapted
       }
+      case "session.tool.input.started": {
+        // Old dialect names the id field callID.
+        if (data.callID !== undefined) return { ...data, id: data.callID }
+        return data
+      }
       case "session.tool.input.ended":
         if (data.callID !== undefined) return { ...data, id: data.callID }
         return data
@@ -342,6 +360,15 @@ export class OpenCodeAgent {
       this.#log.warn(
         `OpenCode asked for permission "${action}" in ${data.sessionID}; autoApprove is off`,
       )
+      // Reject instead of leaving the request pending: OpenCode blocks the
+      // turn until every permission is answered, so silence would stall the
+      // session forever. The tool call fails with a denial the UI can show.
+      try {
+        await this.#client.replyPermission(data.sessionID, data.id, "reject")
+        this.#log.info(`rejected OpenCode permission "${action}" in ${data.sessionID}`)
+      } catch (error) {
+        this.#log.warn(`failed to reject permission ${data.id}: ${error}`)
+      }
       return
     }
     try {
@@ -445,6 +472,7 @@ export class OpenCodeAgent {
       texts: new Map(),
       reasoning: new Map(),
       rawArguments: new Map(),
+      toolNames: new Map(),
       toolCalls: new Map(),
       results: new Set(),
       settled: false,

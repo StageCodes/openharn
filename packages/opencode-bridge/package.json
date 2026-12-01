@@ -1,6 +1,6 @@
 {
   "name": "@openharn/opencode-bridge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "OpenCode-backed AgentFactory for DeepSeek Harness: replaces the agent-loop row.",
   "type": "module",

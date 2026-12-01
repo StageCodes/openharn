@@ -125,6 +125,10 @@ DeepSeek Harness — 工作区、UI 插件、会话投影和轨迹。OpenCode �
 - 引擎的会话数据库保存在 `~/.openharn/opencode-data`，与任何其他 OpenCode
   安装相互隔离。通过对话框添加的提供商记录在 `~/.openharn/providers.json`。
 
+## 更新日志
+
+各版本的显著变更见 [CHANGELOG.md](CHANGELOG.md)。
+
 ## 许可证
 
 [MIT](LICENSE)。字体 [Onest](https://github.com/antonkochev/onest) —

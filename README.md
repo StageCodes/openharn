@@ -136,6 +136,10 @@ you want the DSH shell around the same engine.
   isolated from any other OpenCode installation. Providers added through the
   dialog are recorded in `~/.openharn/providers.json`.
 
+## Changelog
+
+Notable changes per release: [CHANGELOG.md](CHANGELOG.md).
+
 ## License
 
 [MIT](LICENSE). The bundled [Onest](https://github.com/antonkochev/onest) font
