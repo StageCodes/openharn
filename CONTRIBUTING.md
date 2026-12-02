@@ -39,3 +39,9 @@ Useful scripts:
 
 Include the OpenHarn version, Windows version, OpenCode version
 (`opencode --version`), and the relevant console/log output.
+
+## Contact
+
+Questions and feedback are welcome on Habr:
+[habr.com/ru/users/StageCode](https://habr.com/ru/users/StageCode/) (Russian)
+or right here in the issue tracker.

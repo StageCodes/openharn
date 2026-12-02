@@ -143,6 +143,11 @@ UI-плагины, проекции сессий и трейс. OpenCode не ф
 
 Заметные изменения по релизам: [CHANGELOG.md](CHANGELOG.md).
 
+## Связь
+
+Вопросы и обратная связь: [Хабр](https://habr.com/ru/users/StageCode/) или
+[issues](https://github.com/StageCodes/openharn/issues).
+
 ## Лицензия
 
 [MIT](LICENSE). Шрифт [Onest](https://github.com/antonkochev/onest) —

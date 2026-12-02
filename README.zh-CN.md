@@ -129,6 +129,11 @@ DeepSeek Harness — 工作区、UI 插件、会话投影和轨迹。OpenCode �
 
 各版本的显著变更见 [CHANGELOG.md](CHANGELOG.md)。
 
+## 联系方式
+
+问题与反馈：[Habr](https://habr.com/ru/users/StageCode/)（俄语）或
+[issue 区](https://github.com/StageCodes/openharn/issues)。
+
 ## 许可证
 
 [MIT](LICENSE)。字体 [Onest](https://github.com/antonkochev/onest) —

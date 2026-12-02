@@ -140,6 +140,11 @@ you want the DSH shell around the same engine.
 
 Notable changes per release: [CHANGELOG.md](CHANGELOG.md).
 
+## Contact
+
+Questions or feedback: [Habr](https://habr.com/ru/users/StageCode/) (Russian)
+or the [issue tracker](https://github.com/StageCodes/openharn/issues).
+
 ## License
 
 [MIT](LICENSE). The bundled [Onest](https://github.com/antonkochev/onest) font
